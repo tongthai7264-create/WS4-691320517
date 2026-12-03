@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>กระทง AR · WS4</title>
+  <!-- โหลดเครื่องมือ model-viewer ของ Google (ห้ามแก้บรรทัดนี้) -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; font-family: Tahoma, sans-serif; background: #13213A; color: #EEF3F8; text-align: center; }
+    h1 { font-size: 22px; margin: 16px 16px 4px; }
+    p  { font-size: 16px; margin: 4px 16px; color: #B9C7D8; }
+    model-viewer { width: 100%; height: 65vh; background: #1C2E4A; }
+    .ar-btn { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+              padding: 12px 24px; font-size: 18px; border: 0; border-radius: 24px;
+              background: #F2B544; color: #13213A; font-weight: bold; }
+    small { display: block; margin: 12px 16px 24px; color: #7F92AA; }
+  </style>
+</head>
+<body>
+  <!-- ① แก้ชื่อผลงานและชื่อตัวเอง -->
+  <h1>กระทงขนมปังของ ธงไท (ต้นข้าว)</h1>
+  <!-- ② คำแนะนำผู้ใช้: ในคาบใช้ตามนี้ การบ้าน: เขียนใหม่ตามผู้ใช้ของคุณ (ขึ้นต้นด้วยคำกริยา  สั้น บอกผลที่จะได้) -->
+  <p>แตะปุ่ม “ดูบนโต๊ะจริง” แล้วส่องกล้องไปที่โต๊ะ · บีบนิ้วย่อให้เท่ากระทงจริง</p>
+
+  <!-- ③ src ต้องตรงกับชื่อไฟล์ที่อัปโหลด (ตัวพิมพ์เล็ก-ใหญ่ต้องตรง) · alt = คำอธิบายโมเดล -->
+  <model-viewer src="krathong.glb"
+                alt="กระทงใบตอง 3 มิติ ตกแต่งดอกกล้วยไม้"
+                ar ar-modes="webxr scene-viewer quick-look"
+                ar-placement="floor" ar-scale="auto"
+                camera-controls auto-rotate shadow-intensity="1">
+    <button slot="ar-button" class="ar-btn">ดูบนโต๊ะจริง (AR)</button>
+  </model-viewer>
+
+  <p>คอมพิวเตอร์: หมุนดู 3 มิติได้ · มือถือ: กดปุ่มเพื่อเข้าโหมด AR</p>
+  <small>3D model generated with Meshy AI · 4123715 การสร้างแอนิเมชัน 3 มิติ</small>
+</body>
+</html>
