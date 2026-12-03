@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>กระทง Marker AR · การบ้าน WS4</title>
+  <!-- โหลด A-Frame (ฉาก 3 มิติ) และ MindAR (จับภาพ) · ห้ามแก้ 2 บรรทัดนี้ -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: Tahoma, sans-serif; }
+    .tip { position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 10px 16px;
+           background: rgba(19,33,58,.85); color: #EEF3F8; font-size: 16px; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- ② คำแนะนำผู้ใช้ (แก้ได้) -->
+  <div class="tip">ส่องกล้องไปที่ภาพกระทง แล้วรอให้กระทงลอยขึ้นมา</div>
+
+  <!-- ① targets.mind = ไฟล์ภาพ marker ที่แปลงจากเว็บ MindAR Compiler -->
+  <a-scene mindar-image="imageTargetSrc: targets.mind; uiScanning: yes; uiLoading: yes"
+           color-space="sRGB" renderer="colorManagement: true"
+           vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+
+    <!-- ③ src ต้องตรงกับชื่อไฟล์โมเดลใน repo -->
+    <a-assets>
+      <a-asset-item id="krathong" src="krathong.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-light type="ambient" intensity="1"></a-light>
+    <a-light type="directional" position="0 1 1" intensity="1"></a-light>
+
+    <!-- ภาพ marker กว้าง 1 หน่วยเสมอ · ④ scale = ขนาดกระทงเทียบกับภาพ (0.25 ≈ ครึ่งหนึ่งของความกว้างภาพ) -->
+    <a-entity mindar-image-target="targetIndex: 0">
+      <a-gltf-model src="#krathong" position="0 0 0.1" rotation="0 0 0" scale="0.25 0.25 0.25"
+                    animation="property: position; to: 0 0.05 0.1; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine">
+      </a-gltf-model>
+    </a-entity>
+  </a-scene>
+</body>
+</html>
